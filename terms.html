@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Условия использования — Антистресс ИИ</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Nunito+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #E8E0F5;
+    --lavender-mid: #C9B8E8;
+    --purple: #9B7EC8;
+    --purple-dark: #7B5EA8;
+    --peach: #FAE8DC;
+    --mint: #DCF0E8;
+    --mint-text: #4A9E7A;
+    --warm-white: #FDFAF7;
+    --warm-gray: #F5F2EE;
+    --text-dark: #2D2640;
+    --text-mid: #6B6480;
+    --text-muted: #9E99B0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  header {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--lavender);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--lavender);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text-dark);
+  }
+
+  .nav-link {
+    font-size: 14px;
+    color: var(--purple);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-link:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--peach) 0%, var(--lavender) 100%);
+    padding: 64px 24px 48px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: white;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .hero-meta {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .section { margin-bottom: 40px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-icon {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .icon-purple { background: var(--lavender); }
+  .icon-peach  { background: var(--peach); }
+  .icon-mint   { background: var(--mint); }
+
+  .section h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 12px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  .section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .section ul li {
+    font-size: 15px;
+    color: var(--text-mid);
+    padding: 6px 0 6px 24px;
+    position: relative;
+  }
+
+  .section ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 14px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lavender-mid);
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--lavender);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card p { margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .highlight {
+    background: var(--lavender);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .highlight p {
+    color: var(--purple-dark);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .warning {
+    background: #FFF4EC;
+    border-left: 3px solid #F0A070;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .warning p {
+    color: #8B5A3A;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--lavender);
+    margin: 40px 0;
+  }
+
+  .limit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .limit-table th {
+    background: var(--lavender);
+    color: var(--purple-dark);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    padding: 10px 16px;
+    text-align: left;
+  }
+
+  .limit-table th:first-child { border-radius: 10px 0 0 0; }
+  .limit-table th:last-child  { border-radius: 0 10px 0 0; }
+
+  .limit-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--lavender);
+    color: var(--text-mid);
+  }
+
+  .limit-table tr:last-child td { border-bottom: none; }
+  .limit-table tr:nth-child(even) td { background: var(--warm-gray); }
+
+  .tag-free {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--mint-text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .tag-unlock {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .contact-card {
+    background: var(--warm-gray);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .contact-card h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .contact-card p {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 16px;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .contact-btn:hover { background: var(--purple-dark); }
+
+  footer {
+    background: var(--warm-gray);
+    border-top: 1px solid var(--lavender);
+    padding: 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  footer a {
+    color: var(--purple);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 26px; }
+    main { padding: 32px 16px 60px; }
+    .limit-table { font-size: 13px; }
+    .limit-table th, .limit-table td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">🌿</div>
+    <span class="logo-name">Антистресс ИИ</span>
+  </a>
+  <a class="nav-link" href="https://novbichannel.github.io/anti-stress-ai-legal/privacy.html">← Конфиденциальность</a>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Документ</div>
+  <h1>Условия использования</h1>
+  <p>Простые и понятные правила — чтобы приложение было безопасным и полезным для всех</p>
+  <div class="hero-meta">Последнее обновление: апрель 2026</div>
+</div>
+
+<main>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">👋</div>
+      <h2>Добро пожаловать</h2>
+    </div>
+    <p>Используя приложение «Антистресс ИИ», ты соглашаешься с настоящими условиями. Если ты не согласен с какими-либо пунктами — пожалуйста, не используй приложение.</p>
+    <p>Мы написали этот документ простым языком — без юридических уловок и мелкого шрифта.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-peach">⚕️</div>
+      <h2>Важно: мы не врачи</h2>
+    </div>
+    <div class="warning">
+      <p>«Антистресс ИИ» — это инструмент поддержки и саморазвития, а не медицинское приложение. ИИ не является психологом, психотерапевтом или врачом. Приложение не ставит диагнозов и не назначает лечение.</p>
+    </div>
+    <p>Если ты испытываешь серьёзные психологические трудности, суицидальные мысли или кризисное состояние — пожалуйста, обратись к специалисту или на горячую линию психологической помощи.</p>
+    <div class="highlight">
+      <p>Телефон доверия в России: <strong>8-800-2000-122</strong> (бесплатно, круглосуточно)</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-mint">✅</div>
+      <h2>Как можно использовать приложение</h2>
+    </div>
+    <ul>
+      <li>Для личного использования в целях эмоциональной поддержки</li>
+      <li>Для практики техник дыхания и снятия стресса</li>
+      <li>Для разговора с ИИ о своих переживаниях и тревогах</li>
+      <li>Для формирования полезных привычек саморегуляции</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-peach">🚫</div>
+      <h2>Как нельзя использовать приложение</h2>
+    </div>
+    <ul>
+      <li>Для получения медицинских диагнозов или назначения лечения</li>
+      <li>Для распространения вредоносного, оскорбительного или незаконного контента</li>
+      <li>Для попыток обойти ограничения или взломать приложение</li>
+      <li>В коммерческих целях без нашего письменного согласия</li>
+      <li>Лицам младше 16 лет без согласия родителей</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">💬</div>
+      <h2>Лимиты сообщений</h2>
+    </div>
+    <p>Для поддержания качества сервиса установлены дневные лимиты на количество сообщений в чате с ИИ.</p>
+
+    <table class="limit-table">
+      <thead>
+        <tr>
+          <th>Функция</th>
+          <th>Условие</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Сообщения в чате</td>
+          <td>15 в день</td>
+          <td><span class="tag-free">Бесплатно</span></td>
+        </tr>
+        <tr>
+          <td>Дополнительные сообщения</td>
+          <td>+5 за просмотр рекламы</td>
+          <td><span class="tag-unlock">Разблокировать</span></td>
+        </tr>
+        <tr>
+          <td>Дыхательные практики</td>
+          <td>Без ограничений</td>
+          <td><span class="tag-free">Бесплатно</span></td>
+        </tr>
+        <tr>
+          <td>История чатов</td>
+          <td>Без ограничений</td>
+          <td><span class="tag-free">Бесплатно</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top: 16px;">Лимиты сбрасываются каждый день в полночь по московскому времени. Мы оставляем за собой право изменять лимиты с уведомлением пользователей.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-mint">📢</div>
+      <h2>Реклама</h2>
+    </div>
+    <p>Приложение бесплатно и поддерживается рекламой. Рекламные объявления отображаются в нижней части экранов.</p>
+    <p>Функция «Посмотреть рекламу за сообщения» является добровольной — ты всегда можешь дождаться обновления лимита на следующий день.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">⚙️</div>
+      <h2>Доступность сервиса</h2>
+    </div>
+    <p>Мы стремимся обеспечить стабильную работу приложения, однако не гарантируем бесперебойный доступ. Работа чата с ИИ зависит от доступности API YandexGPT и интернет-соединения на твоём устройстве.</p>
+    <p>Мы не несём ответственности за временную недоступность сервиса по техническим причинам.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-peach">📝</div>
+      <h2>Интеллектуальная собственность</h2>
+    </div>
+    <p>Всё содержимое приложения — дизайн, тексты, логотип, алгоритмы — является нашей интеллектуальной собственностью и защищено законодательством РФ.</p>
+    <p>Ответы ИИ генерируются в момент запроса и не являются авторским произведением. Ты можешь использовать их для личных целей.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-mint">🔄</div>
+      <h2>Изменения условий</h2>
+    </div>
+    <p>Мы можем обновлять условия использования. При существенных изменениях ты получишь уведомление в приложении. Продолжение использования приложения после изменений означает согласие с новыми условиями.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">⚖️</div>
+      <h2>Применимое право</h2>
+    </div>
+    <p>Настоящие условия регулируются законодательством Российской Федерации. Все споры подлежат рассмотрению в судах по месту нахождения нашей компании.</p>
+  </div>
+
+  <div class="contact-card">
+    <h3>Остались вопросы?</h3>
+    <p>Мы всегда готовы помочь и ответим в течение 3 рабочих дней</p>
+    <a class="contact-btn" href="mailto:ai.recipes.support@gmail.com">Написать в поддержку</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Антистресс ИИ. Все права защищены.</p>
+  <div class="footer-links">
+    <a href="https://novbichannel.github.io/anti-stress-ai-legal/privacy.html">Политика конфиденциальности</a>
+    <a href="https://novbichannel.github.io/anti-stress-ai-legal/terms.html">Условия использования</a>
+  </div>
+</footer>
+
+</body>
+</html>
